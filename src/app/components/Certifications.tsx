@@ -81,7 +81,7 @@ export default function Certifications() {
         <div className="hidden h-10 w-px bg-slate-700/70 md:block" />
 
         <div className="flex-1">
-          <div className="text-2xl font-semibold text-sky-300">4+</div>
+          <div className="text-2xl font-semibold text-sky-300">5+</div>
           <div className="text-xs uppercase tracking-[0.22em] text-[var(--muted)]">
             Years of Experience
           </div>

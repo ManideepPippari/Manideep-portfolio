@@ -52,7 +52,7 @@ export default function Counters() {
       <div className="grid grid-cols-3 gap-6">
         <CountUp end={6} label="Projects" />
         <CountUp end={2} label="Certifications" />
-        <CountUp end={4} label="Years of Experience" />
+        <CountUp end={5} label="Years of Experience" />
       </div>
     </section>
   );
