@@ -14,9 +14,11 @@ export default function About() {
     >
       <h2 className="text-3xl font-bold fancy-heading mb-6">About Me</h2>
       <p className="text-white/80 leading-relaxed">
-        I'm <strong>Manideep Pippari</strong>, a Data Analyst and AI Analyst based in Los Angeles.
-        I specialize in transforming raw data into meaningful insights through machine learning,
-        data visualization, and cloud analytics solutions.
+        I&apos;m <strong>Manideep Pippari</strong>, a Machine Learning Engineer
+        based in the Los Angeles Metropolitan Area. I build Python-based machine
+        learning solutions, data-mining workflows, and analytics pipelines across
+        banking and healthcare, with work spanning computer vision, training-data
+        quality, model evaluation, and production ML workflows.
       </p>
     </motion.section>
   );

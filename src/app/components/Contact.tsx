@@ -24,8 +24,8 @@ export default function Contact() {
         <div className="space-y-6 text-sm text-slate-300">
           <div className="space-y-3">
             <p>
-              I&apos;m open to opportunities in data engineering, analytics, and
-              AI-driven roles. If you&apos;d like to discuss a role,
+              I&apos;m open to opportunities in machine learning, AI/ML, and
+              computer vision roles. If you&apos;d like to discuss a role,
               collaboration, or project, feel free to drop a message.
             </p>
 
@@ -40,7 +40,7 @@ export default function Contact() {
               </p>
               <p>
                 <span className="font-medium text-slate-100">Location:</span>{" "}
-                Los Angeles, CA
+                Los Angeles Metropolitan Area
               </p>
             </div>
 
