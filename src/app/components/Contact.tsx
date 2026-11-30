@@ -4,53 +4,58 @@ import React from "react";
 import { motion } from "framer-motion";
 import QuickAccess from "./QuickAccess";
 
+const inputClass =
+  "w-full rounded-2xl border border-white/10 bg-white/[0.045] px-4 py-3 text-sm text-white outline-none transition placeholder:text-slate-500 focus:border-sky-300/60 focus:bg-white/[0.065] focus:ring-4 focus:ring-sky-300/10";
+
 export default function Contact() {
   return (
     <motion.section
       id="contact"
-      className="max-w-6xl mx-auto py-20 px-6 border-t border-white/10"
+      className="section-shell"
       initial={{ opacity: 0, y: 40 }}
       whileInView={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.7, ease: "easeOut" }}
       viewport={{ once: true }}
     >
-      <h2 className="text-3xl font-bold text-center mb-10 text-slate-100">
-        Get in Touch
-      </h2>
+      <p className="section-kicker">Contact</p>
+      <h2 className="section-title">Let&apos;s build reliable ML systems</h2>
+      <p className="section-subtitle">
+        Open to machine learning, AI/ML, and computer vision opportunities.
+      </p>
 
-      {/* 2-column layout */}
-      <div className="grid gap-10 md:grid-cols-2 items-start">
-        {/* LEFT: details + QR codes */}
-        <div className="space-y-6 text-sm text-slate-300">
-          <div className="space-y-3">
-            <p>
-              I&apos;m open to opportunities in machine learning, AI/ML, and
-              computer vision roles. If you&apos;d like to discuss a role,
-              collaboration, or project, feel free to drop a message.
+      <div className="mt-12 grid items-start gap-6 lg:grid-cols-2">
+        <div className="space-y-6">
+          <div className="glass-card p-7">
+            <p className="leading-8 text-slate-300">
+              If you&apos;d like to discuss a role, collaboration, or project,
+              feel free to drop a message.
             </p>
 
-            <div className="space-y-1">
+            <div className="mt-7 space-y-4 text-sm">
               <p>
-                <span className="font-medium text-slate-100">Email:</span>{" "}
-                mani.pippari@gmail.com
+                <span className="font-semibold text-white">Email:</span>{" "}
+                <a className="text-sky-300 hover:text-sky-200" href="mailto:mani.pippari@gmail.com">
+                  mani.pippari@gmail.com
+                </a>
               </p>
               <p>
-                <span className="font-medium text-slate-100">Phone:</span>{" "}
-                +1 (872) 328-6416
+                <span className="font-semibold text-white">Phone:</span>{" "}
+                <span className="text-slate-300">+1 (872) 328-6416</span>
               </p>
               <p>
-                <span className="font-medium text-slate-100">Location:</span>{" "}
-                Los Angeles Metropolitan Area
+                <span className="font-semibold text-white">Location:</span>{" "}
+                <span className="text-slate-300">Los Angeles Metropolitan Area</span>
               </p>
             </div>
 
-            <div className="space-y-1">
-              <p className="font-medium text-slate-100">Social</p>
+            <div className="premium-divider my-7" />
+
+            <div className="flex flex-wrap gap-3">
               <a
                 href="https://github.com/ManideepPippari"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="block text-sky-300 text-sm hover:underline"
+                className="btn-secondary"
               >
                 GitHub
               </a>
@@ -58,64 +63,49 @@ export default function Contact() {
                 href="https://www.linkedin.com/in/manideep-pippari"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="block text-sky-300 text-sm hover:underline"
+                className="btn-secondary"
               >
                 LinkedIn
               </a>
             </div>
           </div>
 
-          {/* QR cards right under the details */}
           <QuickAccess />
         </div>
 
-        {/* RIGHT: form */}
-        <div className="rounded-2xl border border-slate-700/80 bg-slate-900/70 p-6 shadow-lg">
+        <div className="glass-card p-7 sm:p-8">
           <form
             action="https://formspree.io/f/mpwoqlwb"
             method="POST"
-            className="space-y-4"
+            className="space-y-5"
           >
             <div>
-              <label className="block text-xs font-medium text-slate-300 mb-1">
+              <label className="mb-2 block text-xs font-bold uppercase tracking-[0.18em] text-slate-400">
                 Your Name
               </label>
-              <input
-                type="text"
-                name="name"
-                required
-                className="w-full rounded-md border border-slate-600 bg-slate-950/70 px-3 py-2 text-sm text-slate-100 outline-none focus:border-sky-400"
-              />
+              <input type="text" name="name" required className={inputClass} />
             </div>
 
             <div>
-              <label className="block text-xs font-medium text-slate-300 mb-1">
+              <label className="mb-2 block text-xs font-bold uppercase tracking-[0.18em] text-slate-400">
                 Your Email
               </label>
-              <input
-                type="email"
-                name="_replyto"
-                required
-                className="w-full rounded-md border border-slate-600 bg-slate-950/70 px-3 py-2 text-sm text-slate-100 outline-none focus:border-sky-400"
-              />
+              <input type="email" name="_replyto" required className={inputClass} />
             </div>
 
             <div>
-              <label className="block text-xs font-medium text-slate-300 mb-1">
+              <label className="mb-2 block text-xs font-bold uppercase tracking-[0.18em] text-slate-400">
                 Your Message
               </label>
               <textarea
                 name="message"
-                rows={4}
+                rows={5}
                 required
-                className="w-full rounded-md border border-slate-600 bg-slate-950/70 px-3 py-2 text-sm text-slate-100 outline-none resize-none focus:border-sky-400"
+                className={`${inputClass} resize-none`}
               />
             </div>
 
-            <button
-              type="submit"
-              className="w-full rounded-md bg-sky-500/90 px-4 py-2 text-sm font-medium text-slate-950 shadow-lg shadow-sky-500/40 hover:bg-sky-400 transition-colors"
-            >
+            <button type="submit" className="btn-primary w-full">
               Send Message
             </button>
           </form>

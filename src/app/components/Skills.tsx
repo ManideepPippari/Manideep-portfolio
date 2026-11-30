@@ -101,29 +101,21 @@ const skillGroups = [
 
 export default function Skills() {
   return (
-    <section
-      id="skills"
-      className="py-20 px-4 border-t border-white/10"
-    >
-      <h2 className="text-4xl font-bold text-center text-space-blue glow-text mb-10">
-        Skills
-      </h2>
+    <section id="skills" className="section-shell">
+      <p className="section-kicker">Capabilities</p>
+      <h2 className="section-title">Skills</h2>
+      <p className="section-subtitle">
+        A production-focused stack for ML data pipelines, computer vision,
+        model validation, and reliable AI delivery.
+      </p>
 
-      <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3 max-w-6xl mx-auto">
+      <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
         {skillGroups.map((group) => (
-          <div
-            key={group.title}
-            className="rounded-xl border border-slate-700/80 bg-slate-900/60 p-5"
-          >
-            <h3 className="text-base font-semibold text-slate-100 mb-4">
-              {group.title}
-            </h3>
-            <div className="flex flex-wrap gap-2">
+          <div key={group.title} className="glass-card glass-card-hover p-6">
+            <h3 className="text-base font-semibold text-white">{group.title}</h3>
+            <div className="mt-5 flex flex-wrap gap-2">
               {group.skills.map((skill) => (
-                <span
-                  key={skill}
-                  className="px-3 py-1.5 border border-space-blue/70 text-space-blue rounded-lg text-sm"
-                >
+                <span key={skill} className="chip">
                   {skill}
                 </span>
               ))}

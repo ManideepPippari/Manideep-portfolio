@@ -5,17 +5,18 @@ import ParticlesBackground from "./components/ParticlesBackground";
 import Navbar from "./components/Navbar";
 
 export const metadata: Metadata = {
-  title: "Manideep Pippari | Data & AI",
-  description: "Portfolio of Manideep Pippari | Data Engineer & AI Analyst.",
+  title: "Manideep Pippari | Machine Learning Engineer",
+  description:
+    "Portfolio of Manideep Pippari — Machine Learning Engineer building ML solutions, computer vision workflows, data pipelines, and production ML systems.",
   metadataBase: new URL("https://manideeppippari.com"),
 
   // OpenGraph – used by LinkedIn, WhatsApp, etc.
   openGraph: {
-    title: "Manideep Pippari | Data Engineer & AI/ML Analyst",
+    title: "Manideep Pippari | Machine Learning Engineer",
     description:
-      "Portfolio of Manideep Pippari – Data Engineer & AI/ML Analyst skilled in Python, SQL, AWS, Snowflake, Airflow and BI.",
+      "Portfolio of Manideep Pippari — Machine Learning Engineer skilled in Python, PyTorch, TensorFlow, computer vision, ML data pipelines, model evaluation, and production ML workflows.",
     url: "https://manideeppippari.com",
-    siteName: "Manideep Pippari | Data & AI",
+    siteName: "Manideep Pippari | Machine Learning Engineer",
     type: "website",
     locale: "en_US",
     images: [
@@ -24,7 +25,7 @@ export const metadata: Metadata = {
         url: "/og-banner.png",
         width: 1200,
         height: 630,
-        alt: "Manideep Pippari – Data Engineer & AI/ML Analyst Portfolio",
+        alt: "Manideep Pippari – Machine Learning Engineer Portfolio",
       },
     ],
   },
@@ -32,9 +33,9 @@ export const metadata: Metadata = {
   // Twitter / X card
   twitter: {
     card: "summary_large_image",
-    title: "Manideep Pippari | Data Engineer & AI/ML Analyst",
+    title: "Manideep Pippari | Machine Learning Engineer",
     description:
-      "End-to-end Data & AI projects: Spotify ETL on AWS, Global Energy Analytics, and more.",
+      "Machine learning, computer vision, data pipelines, model evaluation, and production ML workflows across banking and healthcare.",
     images: ["/og-banner.png"],
   },
 };
@@ -69,7 +70,7 @@ export default function RootLayout({
         )}
       </head>
 
-      <body className="bg-slate-950 text-slate-50 antialiased">
+      <body className="bg-[#05070d] text-slate-50 antialiased">
         <div className="relative min-h-screen">
           {/* Star background behind everything */}
           <div className="pointer-events-none fixed inset-0 -z-10">
@@ -80,7 +81,7 @@ export default function RootLayout({
           <Navbar />
 
           {/* Main content */}
-          <div className="pt-20 pb-16">{children}</div>
+          <div className="pt-24 pb-20">{children}</div>
         </div>
       </body>
     </html>

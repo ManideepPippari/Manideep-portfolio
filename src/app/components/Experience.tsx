@@ -80,35 +80,48 @@ export default function Experience() {
   return (
     <motion.section
       id="experience"
-      className="max-w-6xl mx-auto py-20 px-6 border-t border-white/10"
+      className="section-shell"
       initial={{ opacity: 0, y: 40 }}
       whileInView={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.7, ease: "easeOut" }}
       viewport={{ once: true }}
     >
-      <h2 className="text-3xl font-bold text-center mb-12 text-slate-100">
-        Experience
-      </h2>
+      <p className="section-kicker">Career</p>
+      <h2 className="section-title">Experience</h2>
+      <p className="section-subtitle">
+        ML engineering across financial document workflows, computer vision,
+        healthcare risk analytics, and data quality systems.
+      </p>
 
-      <div className="space-y-14 text-white/80">
+      <div className="mt-12 space-y-6">
         {experience.map((employer) => (
-          <div
+          <article
             key={employer.company}
-            className="border-l-2 border-sky-400/60 pl-6"
+            className="glass-card glass-card-hover relative overflow-hidden p-7 sm:p-9"
           >
-            <h3 className="text-xl font-semibold text-slate-100">
-              {employer.company}
-            </h3>
-            <p className="text-sm text-slate-300/80 mb-5">{employer.location}</p>
+            <div className="absolute inset-y-0 left-0 w-1 bg-gradient-to-b from-sky-300 via-violet-300 to-transparent" />
+            <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+              <div>
+                <h3 className="text-2xl font-bold tracking-tight text-white">
+                  {employer.company}
+                </h3>
+                <p className="mt-1 text-sm text-slate-400">{employer.location}</p>
+              </div>
+              <span className="chip w-fit">{employer.roles.length} role{employer.roles.length > 1 ? "s" : ""}</span>
+            </div>
 
-            <div className="space-y-8">
+            <div className="mt-8 space-y-9">
               {employer.roles.map((role) => (
                 <div key={`${employer.company}-${role.title}-${role.period}`}>
-                  <h4 className="text-lg font-semibold text-slate-100">
-                    {role.title}
-                  </h4>
-                  <p className="text-sm text-sky-400 mb-3">{role.period}</p>
-                  <ul className="list-disc list-inside space-y-1 text-sm">
+                  <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                    <h4 className="text-lg font-semibold text-slate-100">
+                      {role.title}
+                    </h4>
+                    <span className="w-fit rounded-full border border-sky-300/25 bg-sky-300/10 px-3 py-1 text-xs font-semibold text-sky-200">
+                      {role.period}
+                    </span>
+                  </div>
+                  <ul className="mt-4 list-disc space-y-2 pl-5 text-sm leading-7 text-slate-300 marker:text-sky-300">
                     {role.bullets.map((bullet) => (
                       <li key={bullet}>{bullet}</li>
                     ))}
@@ -116,7 +129,7 @@ export default function Experience() {
                 </div>
               ))}
             </div>
-          </div>
+          </article>
         ))}
       </div>
     </motion.section>

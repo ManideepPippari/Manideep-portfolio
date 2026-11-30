@@ -2,62 +2,51 @@
 
 import Link from "next/link";
 
+const links = [
+  { href: "#home", label: "Home" },
+  { href: "#about", label: "About" },
+  { href: "#skills", label: "Skills" },
+  { href: "#experience", label: "Experience" },
+  { href: "#projects", label: "Projects" },
+  { href: "#achievements", label: "Achievements" },
+  { href: "#contact", label: "Contact" },
+];
+
 export default function Navbar() {
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 backdrop-blur-md bg-black/30 border-b border-white/10">
-      <div className="max-w-6xl mx-auto px-6 py-3 flex items-center justify-between">
+    <header className="fixed inset-x-0 top-0 z-50 px-4 pt-4">
+      <nav className="mx-auto flex max-w-6xl items-center justify-between rounded-full border border-white/10 bg-slate-950/70 px-5 py-3 shadow-[0_18px_60px_rgba(0,0,0,0.35)] backdrop-blur-xl">
         <Link
           href="#home"
-          className="font-semibold tracking-wide text-slate-100 hover:text-sky-300 transition-colors"
+          className="flex items-center gap-3 font-semibold tracking-tight text-white"
         >
-          Manideep Pippari
+          <span className="flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-sky-300 to-violet-400 text-sm font-extrabold text-slate-950">
+            MP
+          </span>
+          <span className="hidden xs:inline sm:inline">Manideep Pippari</span>
         </Link>
 
-        <div className="hidden sm:flex items-center gap-6 text-sm">
-          <Link
-            href="#home"
-            className="hover:text-sky-300 transition-colors"
-          >
-            Home
-          </Link>
-          <Link
-            href="#about"
-            className="hover:text-sky-300 transition-colors"
-          >
-            About
-          </Link>
-          <Link
-            href="#skills"
-            className="hover:text-sky-300 transition-colors"
-          >
-            Skills
-          </Link>
-          <Link
-            href="#experience"
-            className="hover:text-sky-300 transition-colors"
-          >
-            Experience
-          </Link>
-          <Link
-            href="#projects"
-            className="hover:text-sky-300 transition-colors"
-          >
-            Projects
-          </Link>
-          <Link
-            href="#achievements"
-            className="hover:text-sky-300 transition-colors"
-          >
-            Achievements
-          </Link>
-          <Link
-            href="#contact"
-            className="hover:text-sky-300 transition-colors"
-          >
-            Contact
-          </Link>
+        <div className="hidden items-center gap-6 text-sm text-slate-300 lg:flex">
+          {links.map((link) => (
+            <Link
+              key={link.href}
+              href={link.href}
+              className="transition-colors hover:text-white"
+            >
+              {link.label}
+            </Link>
+          ))}
         </div>
-      </div>
-    </nav>
+
+        <a
+          href="/Manideep_Resume.pdf"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="rounded-full bg-white px-4 py-2 text-sm font-semibold text-slate-950 transition hover:-translate-y-0.5 hover:bg-sky-100"
+        >
+          Resume
+        </a>
+      </nav>
+    </header>
   );
 }
